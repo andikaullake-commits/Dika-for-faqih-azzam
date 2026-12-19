@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOJO × PERTARUNGAN FF</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#050516;
+ color:white;
+ font-family:'Rajdhani',sans-serif;
+ overflow:hidden;
+}
+
+.page{
+ position:fixed;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ animation:fade .7s;
+}
+
+.hidden{display:none!important}
+
+.card{
+ position:relative;
+ z-index:5;
+ width:88%;
+ max-width:410px;
+ padding:30px 22px;
+ text-align:center;
+ border:1px solid #a78bfa88;
+ border-radius:24px;
+ background:#09091dcc;
+ backdrop-filter:blur(15px);
+ box-shadow:0 0 35px #8455ff66;
+ animation:appear .8s ease;
+}
+
+h1{
+ font-family:'Orbitron',sans-serif;
+ font-size:22px;
+ letter-spacing:3px;
+ background:linear-gradient(90deg,#fff,#5eeaff,#b68aff,#fff);
+ background-size:300%;
+ color:transparent;
+ background-clip:text;
+ animation:shine 4s linear infinite;
+}
+
+p{
+ font-size:20px;
+ line-height:1.6;
+ letter-spacing:1px;
+ color:#e6e5ff;
+}
+
+button{
+ font-family:'Orbitron',sans-serif;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:2px;
+ border:0;
+ padding:14px 22px;
+ border-radius:30px;
+ margin:9px 4px;
+ cursor:pointer;
+}
+
+.yes{
+ color:white;
+ background:linear-gradient(45deg,#5144ff,#bc55ff);
+ box-shadow:0 0 20px #8955ff;
+}
+
+.no{
+ background:#eee;
+ color:#222;
+}
+
+input{
+ width:90%;
+ padding:15px;
+ border-radius:14px;
+ border:1px solid #aaa;
+ text-align:center;
+ font-size:17px;
+ outline:none;
+}
+
+@keyframes fade{
+ from{opacity:0}
+ to{opacity:1}
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(35px) scale(.9)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes shine{
+ to{background-position:300%}
+}
+
+@keyframes float{
+ to{transform:translate(60px,-80px) scale(1.4)}
+}
+
+@keyframes rotate{
+ to{transform:rotate(360deg)}
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.4);opacity:1}
+}
+
+.orb{
+ position:absolute;
+ border-radius:50%;
+ filter:blur(5px);
+ animation:float 6s infinite alternate;
+}
+
+/* HALAMAN 1 */
+
+#p1{
+ background:linear-gradient(135deg,#080b29,#321052,#071b37);
+}
+
+.stars{
+ position:absolute;
+ inset:0;
+ background-image:radial-gradient(white 1px,transparent 1px);
+ background-size:45px 45px;
+ animation:stars 20s linear infinite;
+}
+
+@keyframes stars{
+ to{background-position:200px 200px}
+}
+
+/* HALAMAN 2 */
+
+#p2{
+ background:linear-gradient(135deg,#14002e,#11134b,#001c39);
+}
+
+.aurora{
+ position:absolute;
+ width:150%;
+ height:300px;
+ background:linear-gradient(90deg,transparent,#8a39ff88,#00e5ff88,transparent);
+ filter:blur(50px);
+ animation:float 5s infinite alternate;
+}
+
+.ring{
+ position:absolute;
+ width:330px;
+ height:330px;
+ border:2px solid #a16aff66;
+ border-radius:50%;
+ box-shadow:0 0 40px #9155ff;
+ animation:rotate 15s linear infinite;
+}
+
+/* HALAMAN 3 */
+
+#p3{
+ background:linear-gradient(135deg,#001d20,#00100e,#050b20);
+}
+
+.matrix{
+ position:absolute;
+ inset:0;
+ background-image:
+ linear-gradient(#00ff9d15 1px,transparent 1px),
+ linear-gradient(90deg,#00ff9d15 1px,transparent 1px);
+ background-size:35px 35px;
+ animation:stars 5s linear infinite;
+}
+
+#p3 h1{color:#75ffca}
+
+/* HALAMAN 4 */
+
+#p4{
+ background:radial-gradient(circle,#6419a3,#1b003c,#050014);
+}
+
+.energy{
+ position:absolute;
+ width:220px;
+ height:220px;
+ border:3px solid #d17bff88;
+ border-radius:50%;
+ box-shadow:0 0 50px #b34dff,inset 0 0 40px #a64dff;
+ animation:pulse 3s infinite alternate;
+}
+
+/* HALAMAN 5 - GOJO */
+
+#p5{
+ background:linear-gradient(145deg,#02091e,#101d55,#300c55);
+}
+
+.gojo-bg{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center;
+ animation:zoom 12s infinite alternate;
+}
+
+#p5::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(
+  0deg,#080019 5%,#080019aa 50%,#09001a33
+ );
+ z-index:1;
+}
+
+.gojoAura{
+ position:absolute;
+ inset:-30%;
+ z-index:2;
+ background:
+ radial-gradient(circle at 50% 50%,#00cfff66,transparent 25%),
+ radial-gradient(circle at 40% 60%,#9844ff88,transparent 35%);
+ animation:float 5s infinite alternate;
+ pointer-events:none;
+}
+
+@keyframes zoom{
+ from{transform:scale(1)}
+ to{transform:scale(1.15)}
+}
+
+.final{
+ font-family:'Orbitron',sans-serif;
+ font-size:43px;
+ font-weight:900;
+ letter-spacing:5px;
+ background:linear-gradient(90deg,#fff,#00d9ff,#a56aff,#fff);
+ background-size:300%;
+ color:transparent;
+ background-clip:text;
+ animation:shine 3s linear infinite;
+ filter:drop-shadow(0 0 15px #745cff);
+}
+
+.subtitle{
+ font-family:'Orbitron',sans-serif;
+ font-size:12px;
+ letter-spacing:4px;
+}
+
+#p5 .card{
+ background:#08001b88;
+ border:1px solid #a77aff;
+ box-shadow:0 0 40px #793cff99;
+}
+
+@media(max-width:400px){
+ .final{font-size:34px}
+ h1{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN 1 -->
+<section class="page" id="p1">
+ <div class="stars"></div>
+
+ <div class="orb" style="width:130px;height:130px;background:#7145ff88;top:10%;left:5%"></div>
+ <div class="orb" style="width:120px;height:120px;background:#00cfff88;bottom:10%;right:5%"></div>
+
+ <div class="card">
+  <h1>✦ SEBUAH UNDANGAN ✦</h1>
+  <p>
+   HALO, FAQIH!<br><br>
+   Ada tantangan kecil dari GW.<br>
+   Bagaimana kalau kita 1 VS 1 Free Fire?<br><br>
+   HANYA KAMU, AKU & PERTARUNGAN.
+  </p>
+
+  <button class="yes" onclick="show('p2')">IYA, GAS!</button>
+  <button class="no" id="lain" onclick="kabur()">LAIN WAKTU</button>
+ </div>
+</section>
+
+<!-- HALAMAN 2 -->
+<section class="page hidden" id="p2">
+ <div class="aurora"></div>
+ <div class="ring"></div>
+
+ <div class="card">
+  <h1>✧ SATU KESEPAKATAN ✧</h1>
+  <p>
+   SEBELUM KITA MULAI...<br><br>
+   Ada satu kesepakatan kecil.<br><br>
+   KALAU GW YANG MENANG,<br>
+   KAMU HARUS MENURUTI<br>
+   <b style="color:#c5a0ff">1 SYARAT DARI GW.</b>
+  </p>
+
+  <button class="yes" onclick="show('p4')">SETUJU</button>
+  <button class="no" onclick="show('p3')">TIDAK</button>
+ </div>
+</section>
+
+<!-- HALAMAN 3 -->
+<section class="page hidden" id="p3">
+ <div class="matrix"></div>
+
+ <div class="card">
+  <h1>✦ KATA SANDI RAHASIA ✦</h1>
+  <p>
+   BISAKAH KAMU MENJAWABNYA?<br><br>
+   Pertanyaan:<br>
+   Kapan tanggal lahir GW?<br><br>
+   <span style="color:#75ffca">PETUNJUK: DD MM YYYY</span>
+  </p>
+
+  <input id="jawaban" placeholder="MASUKKAN KATA SANDI">
+
+  <br>
+  <button class="yes" onclick="cek()">KIRIM ✧</button>
+  <p id="pesan"></p>
+ </div>
+</section>
+
+<!-- HALAMAN 4 -->
+<section class="page hidden" id="p4">
+ <div class="energy"></div>
+
+ <div class="card">
+  <h1>✦ KESEPAKATAN DITERIMA ✦</h1>
+  <p>
+   SELAMAT DATANG DI TANTANGAN.<br><br>
+   TIDAK ADA LAGI ALASAN, FAQIH.<br><br>
+   PERTARUNGAN SUDAH MENUNGGU...
+  </p>
+
+  <button class="yes" onclick="show('p5')">LANJUTKAN →</button>
+ </div>
+</section>
+
+<!-- HALAMAN 5 GOJO -->
+<section class="page hidden" id="p5">
+
+ <img
+  class="gojo-bg"
+  src="https://gifdb.com/images/featured-small/gojo-purple-bi7h2dcxza9uf9m0.gif"
+  alt="Gojo Satoru"
+ >
+
+ <div class="gojoAura"></div>
+
+ <div class="card">
+  <h1>YANG TERKUAT</h1>
+
+  <div class="final">GAS LOGIN</div>
+
+  <p class="subtitle">✦ KEKUATAN TAK TERBATAS ✦</p>
+
+  <p>
+   SIAPKAN DIRIMU,<br>
+   FAQIH.<br><br>
+   PERTARUNGAN DIMULAI.
+  </p>
+
+  <p style="color:#9bdfff;letter-spacing:5px">
+   ✦ ENAM MATA ✦
+  </p>
+ </div>
+</section>
+
+<script>
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.add('hidden');
+ });
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function kabur(){
+ const btn=document.getElementById('lain');
+
+ btn.style.position='fixed';
+ btn.style.left=Math.random()*65+10+'vw';
+ btn.style.top=Math.random()*65+10+'vh';
+}
+
+function cek(){
+ const val=document.getElementById('jawaban').value
+ .trim().replace(/\s/g,'');
+
+ if(val==='22022011'){
+  show('p4');
+ }else{
+  document.getElementById('pesan').innerText=
+  'AKSES DITOLAK! COBA LAGI ✧';
+ }
+}
+
+document.getElementById('jawaban')
+.addEventListener('keydown',function(e){
+ if(e.key==='Enter')cek();
+});
+</script>
+
+</body>
+</html>
